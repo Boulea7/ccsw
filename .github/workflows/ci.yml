@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash -n bootstrap.sh
+      - name: Switch providers in an isolated home
+        run: |
+          sandbox=$(mktemp -d)
+          cp ccsw.py "$sandbox/"
+          cd "$sandbox" || exit 1
+          export HOME="$sandbox" CCSW_FAKE_HOME="$sandbox" CCSW_HOME="$sandbox/.ccswitch"
+          export SAMPLE_TOKEN=fixture
+          mkdir .claude
+          echo '{"theme":"dark"}' > .claude/settings.json
+          python3 ccsw.py add sample --claude-token "\$SAMPLE_TOKEN" --claude-url https://example.org
+          python3 ccsw.py alias demo sample
+          python3 ccsw.py claude demo
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          settings = json.loads(Path(".claude/settings.json").read_text())
+          assert settings["theme"] == "dark"
+          assert settings["env"]["ANTHROPIC_AUTH_TOKEN"] == "fixture"
+          assert settings["env"]["ANTHROPIC_BASE_URL"] == "https://example.org"
+          assert json.loads(Path(".ccswitch/providers.json").read_text())["active"]["claude"] == "sample"
+          PY
