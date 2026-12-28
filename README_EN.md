@@ -35,6 +35,10 @@ Set just the variable for the client you want to switch. Export it in your shell
 | 88code · `88` | Claude Code | `CODE88_ANTHROPIC_AUTH_TOKEN` |
 | 88code · `88` | Codex | `CODE88_OPENAI_API_KEY` |
 | rightcode · `rc` | Codex | `RIGHTCODE_API_KEY` |
+| `vooqi` | Claude Code | `VOOQI_CLAUDE_API_KEY` |
+| `vooqi` | Codex | `VOOQI_CODEX_API_KEY` |
+
+For [Vooqi API (伍六七API)](https://vooqi.xyz), use a Claude-group key in `VOOQI_CLAUDE_API_KEY` and a separate GPT-group key in `VOOQI_CODEX_API_KEY`; the keys are not interchangeable. Set the relevant variable, then run `ccsw claude vooqi` or `ccsw codex vooqi`. The preset uses `https://vooqi.xyz` for Claude Code and `https://vooqi.xyz/v1` for Codex. It does not configure Gemini.
 
 For Zhipu, set the variable in the first row and run
 

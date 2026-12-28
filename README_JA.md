@@ -35,6 +35,10 @@ python3 ccsw.py list
 | 88code · `88` | Claude Code | `CODE88_ANTHROPIC_AUTH_TOKEN` |
 | 88code · `88` | Codex | `CODE88_OPENAI_API_KEY` |
 | rightcode · `rc` | Codex | `RIGHTCODE_API_KEY` |
+| `vooqi` | Claude Code | `VOOQI_CLAUDE_API_KEY` |
+| `vooqi` | Codex | `VOOQI_CODEX_API_KEY` |
+
+[Vooqi API（伍六七API）](https://vooqi.xyz) の `vooqi` プリセットでは、Claude グループのキーを `VOOQI_CLAUDE_API_KEY`、GPT グループの別のキーを `VOOQI_CODEX_API_KEY` に設定します。キーを使い回すことはできません。対象の変数を設定してから `ccsw claude vooqi` または `ccsw codex vooqi` を実行します。接続先は Claude Code が `https://vooqi.xyz`、Codex が `https://vooqi.xyz/v1` です。このプリセットには Gemini の設定はありません。
 
 智譜を使う場合は、表の先頭の変数を設定してから次のコマンドを実行します。
 
