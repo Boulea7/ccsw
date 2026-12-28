@@ -43,3 +43,5 @@ jobs:
           assert settings["env"]["ANTHROPIC_BASE_URL"] == "https://example.org"
           assert json.loads(Path(".ccswitch/providers.json").read_text())["active"]["claude"] == "sample"
           PY
+      - name: Check the Vooqi preset in isolated homes
+        run: python3 -m unittest discover -s tests -v
