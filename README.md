@@ -35,6 +35,10 @@ python3 ccsw.py list
 | 88code · `88` | Claude Code | `CODE88_ANTHROPIC_AUTH_TOKEN` |
 | 88code · `88` | Codex | `CODE88_OPENAI_API_KEY` |
 | rightcode · `rc` | Codex | `RIGHTCODE_API_KEY` |
+| `vooqi` | Claude Code | `VOOQI_CLAUDE_API_KEY` |
+| `vooqi` | Codex | `VOOQI_CODEX_API_KEY` |
+
+[伍六七API](https://vooqi.xyz) 的 `vooqi` 预设分别使用 Claude 分组密钥（`VOOQI_CLAUDE_API_KEY`）和 GPT 分组密钥（`VOOQI_CODEX_API_KEY`），两组密钥不能混用。设置对应变量后，用 `ccsw claude vooqi` 或 `ccsw codex vooqi` 切换。Claude Code 的接入地址为 `https://vooqi.xyz`，Codex 为 `https://vooqi.xyz/v1`；此预设不配置 Gemini。
 
 以智谱为例，设置好第一行的变量后运行
 

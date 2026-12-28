@@ -35,6 +35,10 @@ python3 ccsw.py list
 | 88code · `88` | Claude Code | `CODE88_ANTHROPIC_AUTH_TOKEN` |
 | 88code · `88` | Codex | `CODE88_OPENAI_API_KEY` |
 | rightcode · `rc` | Codex | `RIGHTCODE_API_KEY` |
+| `vooqi` | Claude Code | `VOOQI_CLAUDE_API_KEY` |
+| `vooqi` | Codex | `VOOQI_CODEX_API_KEY` |
+
+[伍六七API](https://vooqi.xyz) 的 `vooqi` 預設分別使用 Claude 分組金鑰（`VOOQI_CLAUDE_API_KEY`）與 GPT 分組金鑰（`VOOQI_CODEX_API_KEY`），兩組金鑰不可混用。設定對應變數後，用 `ccsw claude vooqi` 或 `ccsw codex vooqi` 切換。Claude Code 的連線位址為 `https://vooqi.xyz`，Codex 為 `https://vooqi.xyz/v1`；此預設不設定 Gemini。
 
 以智譜為例，設定好第一列的變數後執行
 

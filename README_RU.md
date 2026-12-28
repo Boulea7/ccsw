@@ -35,6 +35,10 @@ python3 ccsw.py list
 | 88code · `88` | Claude Code | `CODE88_ANTHROPIC_AUTH_TOKEN` |
 | 88code · `88` | Codex | `CODE88_OPENAI_API_KEY` |
 | rightcode · `rc` | Codex | `RIGHTCODE_API_KEY` |
+| `vooqi` | Claude Code | `VOOQI_CLAUDE_API_KEY` |
+| `vooqi` | Codex | `VOOQI_CODEX_API_KEY` |
+
+Для [Vooqi API (伍六七API)](https://vooqi.xyz) задайте ключ группы Claude в `VOOQI_CLAUDE_API_KEY`, а отдельный ключ группы GPT — в `VOOQI_CODEX_API_KEY`: эти ключи не взаимозаменяемы. Затем выполните `ccsw claude vooqi` или `ccsw codex vooqi`. Адрес для Claude Code — `https://vooqi.xyz`, для Codex — `https://vooqi.xyz/v1`. Настройки Gemini в этот профиль не входят.
 
 Для Zhipu задайте переменную из первой строки таблицы и выполните следующие команды.
 

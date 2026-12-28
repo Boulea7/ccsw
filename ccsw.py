@@ -103,6 +103,21 @@ BUILTIN_PROVIDERS: Dict[str, Any] = {
         },
         "gemini": None,
     },
+    "vooqi": {
+        "claude": {
+            "base_url": "https://vooqi.xyz",
+            "token": "$VOOQI_CLAUDE_API_KEY",
+            "extra_env": {
+                "API_TIMEOUT_MS": None,
+                "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+            },
+        },
+        "codex": {
+            "base_url": "https://vooqi.xyz/v1",
+            "token": "$VOOQI_CODEX_API_KEY",
+        },
+        "gemini": None,
+    },
 }
 
 BUILTIN_ALIASES: Dict[str, str] = {
